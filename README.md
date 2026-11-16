@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/cecilusmax33/cecilusmax33/main/assets/logos/videosuite-ai-logo.png" alt="videosuite-ai logo" width="220"></p>
+
 # VideoSuite AI — AI-Powered Video Creator Platform
 
 The modern AI-powered platform for video creators. Get AI assistance with Premiere Pro, DaVinci Resolve, script coverage, filmmaker meetups, and document analysis.
