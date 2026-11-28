@@ -67,6 +67,46 @@ src/
   lib/          # agents and documents helpers
 ```
 
+## Visual overview
+
+### Project layout
+
+```mermaid
+flowchart TD
+    U["User - browser"] --> APP["Next.js app"]
+    APP --> AGENTS["Specialist AI agents"]
+    APP --> CHAT["Agent chat"]
+    APP --> DOCS["Documents"]
+    APP --> PORTAL["Client portal"]
+    AGENTS --> DB[("Postgres")]
+    CHAT --> DB
+    DOCS --> DB
+    PORTAL --> DB
+```
+
+### Mindmap
+
+```mermaid
+mindmap
+  root((VideoSuite AI))
+    Creation platform
+      Specialist agents
+      Agent chat
+    Documents
+      Project documents
+    Client portal
+      Client-facing access
+    Stack
+      Next.js and React
+      Postgres
+      TypeScript
+```
+
+### Screenshots and artwork
+
+No UI screenshots are stored in this repository yet. The project logo above is the brand artwork in use. Capture list for a future gallery: the agent workspace, agent chat, and the client portal - screenshots are binary files, so they are added by direct upload to a `docs/screenshots/` folder. Build note: this app builds clean with only a DATABASE_URL configured.
+
+
 ## Notes
 
 - No lockfile was included in the original export — the first `npm install` will generate `package-lock.json`; commit that file.
