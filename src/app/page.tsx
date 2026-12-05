@@ -21,6 +21,7 @@ import {
   Frame,
   Cpu,
 } from "lucide-react";
+import CrossPromoFooter from "@/components/CrossPromoFooter";
 
 const agents = [
   {
@@ -372,6 +373,7 @@ export default function LandingPage() {
       {/* Footer */}
       <footer className="border-t border-dark-600/30 py-10 px-4">
         <div className="max-w-6xl mx-auto">
+          <CrossPromoFooter />
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-blue-600 flex items-center justify-center">
