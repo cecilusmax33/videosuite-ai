@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { agents } from "@/lib/agents";
+import {
+  gateAiRequest,
+  gateBlockResponse,
+  refundCredit,
+  type AiGate,
+} from "@/lib/credits";
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -48,6 +54,7 @@ function generateResponse(agentId: string, messages: ChatMessage[]): string {
 }
 
 export async function POST(request: NextRequest) {
+  let gate: AiGate = { status: "disabled" };
   try {
     const body = await request.json();
     const { agentId, messages } = body as { agentId: string; messages: ChatMessage[] };
@@ -64,6 +71,12 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid agent ID" }, { status: 400 });
     }
 
+    // Credit gate: 1 credit per AI chat action. Returns 402 with no
+    // valid license key / balance; the credit is refunded on AI error.
+    gate = await gateAiRequest(request);
+    const blocked = gateBlockResponse(gate);
+    if (blocked) return blocked;
+
     // Generate AI response
     const response = generateResponse(agentId, messages);
 
@@ -79,8 +92,12 @@ export async function POST(request: NextRequest) {
         id: agent.id,
         name: agent.name,
       },
+      ...(gate.status === "charged"
+        ? { creditsRemaining: gate.balance }
+        : {}),
     });
   } catch (error) {
+    if (gate.status === "charged") await refundCredit(gate.keyHash);
     console.error("Chat API error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }

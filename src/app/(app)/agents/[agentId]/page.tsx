@@ -19,6 +19,13 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { agents } from "@/lib/agents";
+import {
+  LicenseKeyBar,
+  OutOfCreditsBanner,
+  licenseKeyHeaders,
+  isCreditsRequired,
+  notifyBalanceChanged,
+} from "@/components/LicenseKeyBar";
 
 interface Message {
   id: string;
@@ -76,6 +83,7 @@ export default function AgentPage() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(true);
+  const [outOfCredits, setOutOfCredits] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -120,16 +128,22 @@ export default function AgentPage() {
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...licenseKeyHeaders() },
         body: JSON.stringify({
           agentId,
           messages: newMessages.map((m) => ({ role: m.role, content: m.content })),
         }),
       });
 
-      if (!res.ok) throw new Error("Failed to get response");
-
-      const data = await res.json();
+      const data = await res.json().catch(() => null);
+      if (res.status === 402 || isCreditsRequired(data)) {
+        setOutOfCredits(true);
+        notifyBalanceChanged();
+        return;
+      }
+      if (!res.ok || !data) throw new Error("Failed to get response");
+      setOutOfCredits(false);
+      notifyBalanceChanged();
 
       setMessages((prev) => [
         ...prev,
@@ -193,6 +207,11 @@ export default function AgentPage() {
           <RotateCcw className="w-3.5 h-3.5" />
           Reset
         </button>
+      </div>
+
+      <div className="px-4 sm:px-6 pt-3 space-y-3">
+        <LicenseKeyBar />
+        {outOfCredits && <OutOfCreditsBanner />}
       </div>
 
       {/* Chat Area */}

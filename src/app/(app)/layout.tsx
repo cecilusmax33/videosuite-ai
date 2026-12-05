@@ -16,6 +16,7 @@ import {
   Menu,
   X,
   ChevronLeft,
+  Coins,
 } from "lucide-react";
 
 const navItems = [
@@ -27,6 +28,7 @@ const navItems = [
   { label: "PDF Buddy", href: "/agents/pdf-buddy", icon: BookOpen, color: "text-rose-400" },
   { label: "Documents", href: "/documents", icon: BookCopy },
   { label: "Member Portal", href: "/portal", icon: LogIn },
+  { label: "Buy Credits", href: "/buy", icon: Coins, color: "text-amber-400" },
 ];
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
