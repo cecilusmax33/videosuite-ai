@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const siblings = [
   {
     name: "SecDork AI",
@@ -24,7 +26,14 @@ const siblings = [
 export default function CrossPromoFooter() {
   return (
     <section aria-label="More from Catalyst Vector AIA" className="mb-10">
-      <h2 className="text-sm font-semibold uppercase tracking-wider text-dark-200 mb-4 text-center sm:text-left">
+      <h2 className="flex items-center justify-center sm:justify-start gap-2 text-sm font-semibold uppercase tracking-wider text-dark-200 mb-4">
+        <Image
+          src="/brand/catalyst-vector-icon.webp"
+          alt="Catalyst Vector AIA"
+          width={28}
+          height={28}
+          className="rounded-md shrink-0"
+        />
         More from Catalyst Vector AIA
       </h2>
       <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 list-none p-0 m-0">
