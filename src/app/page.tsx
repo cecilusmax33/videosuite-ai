@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Film,
@@ -8,7 +9,6 @@ import {
   FileText,
   Users,
   BookOpen,
-  Play,
   Sparkles,
   ArrowRight,
   Zap,
@@ -122,9 +122,14 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <Link href="/" className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-violet-500 to-blue-600 flex items-center justify-center">
-                <Play className="w-5 h-5 text-white fill-white" />
-              </div>
+              <Image
+                src="/brand/videosuite-ai-icon.png"
+                alt="VideoSuite AI"
+                width={36}
+                height={36}
+                className="rounded-lg shrink-0"
+                priority
+              />
               <span className="text-lg font-bold gradient-text">VideoSuite AI</span>
             </Link>
             <div className="hidden md:flex items-center gap-6 text-sm text-dark-200">
@@ -376,9 +381,13 @@ export default function LandingPage() {
           <CrossPromoFooter />
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-blue-600 flex items-center justify-center">
-                <Play className="w-4 h-4 text-white fill-white" />
-              </div>
+              <Image
+                src="/brand/videosuite-ai-icon.png"
+                alt="VideoSuite AI"
+                width={32}
+                height={32}
+                className="rounded-lg shrink-0"
+              />
               <span className="text-sm font-bold gradient-text">VideoSuite AI</span>
             </div>
             <div className="flex items-center gap-6 text-xs text-dark-300">

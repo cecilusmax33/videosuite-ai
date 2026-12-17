@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -12,7 +13,6 @@ import {
   BookOpen,
   BookCopy,
   LogIn,
-  Play,
   Menu,
   X,
   ChevronLeft,
@@ -56,15 +56,27 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <div className="flex items-center justify-between h-16 px-4 border-b border-dark-600/30">
           {!collapsed && (
             <Link href="/dashboard" className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-blue-600 flex items-center justify-center">
-                <Play className="w-4 h-4 text-white fill-white" />
-              </div>
+              <Image
+                src="/brand/videosuite-ai-icon.png"
+                alt="VideoSuite AI"
+                width={32}
+                height={32}
+                className="rounded-lg shrink-0"
+                priority
+              />
               <span className="text-base font-bold gradient-text">VideoSuite AI</span>
             </Link>
           )}
           {collapsed && (
-            <Link href="/dashboard" className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-blue-600 flex items-center justify-center mx-auto">
-              <Play className="w-4 h-4 text-white fill-white" />
+            <Link href="/dashboard" className="mx-auto shrink-0">
+              <Image
+                src="/brand/videosuite-ai-icon.png"
+                alt="VideoSuite AI"
+                width={32}
+                height={32}
+                className="rounded-lg"
+                priority
+              />
             </Link>
           )}
           <button
