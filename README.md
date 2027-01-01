@@ -112,3 +112,9 @@ No UI screenshots are stored in this repository yet. The project logo above is t
 - No lockfile was included in the original export — the first `npm install` will generate `package-lock.json`; commit that file.
 - Never commit `.env` or real credentials. Use `.env.example` as the template.
 - Related project: ReelMind Studio (`cecilusmax33/reelmind-studio`) is a separate, larger build on the same theme — this repo is its own codebase, not a copy.
+
+## Recent changes
+
+### 2027-01-01 — PostCSS security patch (8.5.10 → 8.5.35)
+- Bumped `postcss` from 8.5.10 to 8.5.35 in `devDependencies` and regenerated `package-lock.json`, closing Dependabot PR #3. PostCSS is a direct dev dependency (Tailwind CSS 4 pipeline), so this is a straight version bump — no overrides pin needed. Verified with a clean `npm ci` (485 packages, top-level postcss resolves to 8.5.35). Note: `package-lock.json` is now committed and tracked, so the note above about the missing lockfile no longer applies.
+- Status: build-time CSS tooling only — the live site is unaffected. The app still builds clean with only a `DATABASE_URL` configured. Next: keep dependencies current ahead of launch traffic (VideoSuite AI launched on Product Hunt Dec 15, 2026).
